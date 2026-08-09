@@ -97,7 +97,7 @@ new class extends Component
     public function bookSlot($slotId)
     {
         if ($this->bookingType === 'Anonymous') {
-            $this->validate(['callbackPhone' => 'required|string|min:10|max:20']);
+            $this->validate(['callbackPhone' => 'string|min:10|max:20']);
         }
 
         $slot = DB::table('counselor_slots')->where('id', $slotId)->where('is_booked', 0)->first();
@@ -140,7 +140,7 @@ new class extends Component
             $this->generatedTrackingCode = $trackingCode;
         } else {
             session()->flash('success', 'Your session has been successfully booked!');
-            $this->closeBookModal();
+            $this->closeModals();
         }
     }
 

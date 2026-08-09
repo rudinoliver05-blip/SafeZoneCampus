@@ -49,11 +49,7 @@
                         <span class="mr-3">📁</span> My Cases
                     </a>
                 </li>
-                <li>
-                    <a href="#" class="flex items-center px-6 py-3 hover:bg-indigo-900 hover:text-white transition-colors">
-                        <span class="mr-3">💬</span> Anonymous Chats
-                    </a>
-                </li>
+                
 
                 <li class="px-6 py-2 mt-4 text-xs font-semibold text-indigo-300 uppercase tracking-wider">
                     Support
@@ -74,19 +70,8 @@
                     </a>
                 </li>
 
-                <li class="px-6 py-2 mt-4 text-xs font-semibold text-indigo-300 uppercase tracking-wider">
-                    Account & Privacy
-                </li>
-                <li>
-                    <a href="#" class="flex items-center px-6 py-3 hover:bg-indigo-900 hover:text-white transition-colors">
-                        <span class="mr-3">🔒</span> Privacy Settings
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="flex items-center px-6 py-3 hover:bg-indigo-900 hover:text-white transition-colors">
-                        <span class="mr-3">🔑</span> Safe Reveal
-                    </a>
-                </li>
+            
+                
             </ul>
         </nav>
 

@@ -54,11 +54,7 @@
                 <li class="px-6 py-2 mt-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     User Management
                 </li>
-                <li>
-                    <a href="#" class="flex items-center px-6 py-3 hover:bg-gray-800 hover:text-white transition-colors">
-                        <span class="mr-3">🎓</span> Students
-                    </a>
-                </li>
+               
                 <li>
                     <a href="/add_teacher" class="flex items-center px-6 py-3 hover:bg-gray-800 hover:text-white transition-colors">
                         <span class="mr-3">👨‍🏫</span> Teachers & Mentors
