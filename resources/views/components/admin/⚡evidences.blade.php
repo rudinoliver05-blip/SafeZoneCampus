@@ -87,7 +87,7 @@ new class extends Component
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse($this->evidences as $evidence)
             @php
-                $fileUrl = Storage::url($evidence->file_path);
+              $fileUrl = route('admin.evidences.file', ['path' => ltrim($evidence->file_path, '/')]);
                 $extension = pathinfo($evidence->file_path, PATHINFO_EXTENSION);
                 $isImage = in_array(strtolower($extension), ['jpg', 'jpeg', 'png', 'gif', 'webp']);
             @endphp

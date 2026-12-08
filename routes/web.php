@@ -2,7 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Filesystem\FilesystemAdapter;
 
 /*
 |--------------------------------------------------------------------------
@@ -56,6 +57,24 @@ Route::get('/adminlogin', function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth:admin'])->group(function () {
+    Route::get('/evidences/file/{path}', function (string $path) {
+    $roots = [
+        storage_path('app/private'),
+        storage_path('app/public'),
+        storage_path('app'),
+    ];
+
+    foreach ($roots as $root) {
+        $base = realpath($root);
+        $fullPath = realpath($root . DIRECTORY_SEPARATOR . $path);
+
+        if ($base && $fullPath && str_starts_with($fullPath, $base . DIRECTORY_SEPARATOR) && is_file($fullPath)) {
+            return response()->file($fullPath);
+        }
+    }
+
+    abort(404);
+})->where('path', '.*')->name('admin.evidences.file');
     Route::get('/admindashboard', function () {
         return view('Admin.dashboard');
     })->name('admin.dashboard');
@@ -81,7 +100,12 @@ Route::middleware(['auth:admin'])->group(function () {
     Route::get('/add_batch', function () {
         return view('Admin.add_batch');
     });
-
+     Route::get('/soshistory', function () {
+        return view('Admin.soshistory');
+    });
+    Route::get('/sostrack/{id}', function ($id) {
+    return view('Admin.sostrack', ['id' => (int) $id]);
+})->name('admin.sos.track');
     Route::get('/add_psy', function () {
         return view('Admin.add_psy');
     });

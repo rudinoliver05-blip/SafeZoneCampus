@@ -9,6 +9,7 @@
 <body>
     @extends('layouts.studentlayout')
     @section('content')
+    <livewire:student.sos-button />
     <livewire:student.home />
     @endsection
 </body>

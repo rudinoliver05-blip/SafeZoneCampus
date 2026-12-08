@@ -7,6 +7,7 @@
     
     <!-- Fonts -->
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Scripts / Styles (Assuming you are using Vite and Tailwind) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -86,7 +87,7 @@
                 </li>
             </ul>
         </nav>
-
+<livewire:admin.sos-alarm />
         <!-- User / Logout -->
         <div class="p-4 bg-gray-950 border-t border-gray-800">
             <div class="flex items-center">
